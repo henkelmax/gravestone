@@ -1,1 +1,2 @@
 - Updated to 26.4
+- Made ghosts transparent again

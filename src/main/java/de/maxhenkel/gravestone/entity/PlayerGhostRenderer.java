@@ -76,6 +76,8 @@ public class PlayerGhostRenderer extends LivingEntityRenderer<GhostPlayerEntity,
         state.showRightSleeve = entity.isWearing(PlayerModelPart.RIGHT_SLEEVE);
         state.showCape = entity.isWearing(PlayerModelPart.CAPE);
         state.id = entity.getId();
+        state.isInvisible = true;
+        state.isInvisibleToPlayer = false;
     }
 
     @Override
