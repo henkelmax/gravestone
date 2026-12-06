@@ -6,6 +6,7 @@ import de.maxhenkel.corelib.death.Death;
 import de.maxhenkel.gravestone.GraveUtils;
 import de.maxhenkel.gravestone.GravestoneMod;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -61,7 +62,7 @@ public class GraveStoneTileEntity extends BlockEntity implements Nameable, Clear
     }
 
     @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider provider) {
+    public CompoundTag getUpdateTag(HolderGetter.Provider provider) {
         TagValueOutput valueOutput = ValueInputOutputUtils.createValueOutput(this, provider);
         saveAdditional(valueOutput);
         return ValueInputOutputUtils.toTag(valueOutput);

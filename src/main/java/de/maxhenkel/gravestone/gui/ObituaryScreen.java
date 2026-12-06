@@ -9,11 +9,11 @@ import de.maxhenkel.gravestone.entity.DummyPlayer;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.gui.screens.inventory.InventoryScreen;
+import net.minecraft.client.gui.screens.social.EntityPortraitWidget;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.*;
@@ -105,23 +105,23 @@ public class ObituaryScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
-        super.extractRenderState(guiGraphics, mouseX, mouseY, partialTicks);
+    public void extractRenderState(GuiGraphicsExtractor guiGraphics) {
+        super.extractRenderState(guiGraphics);
 
-        guiGraphics.blit(RenderPipelines.GUI_TEXTURED, GUI_TEXTURE, guiLeft, guiTop, 0, 0, TEXTURE_X, TEXTURE_Y, 256, 256);
+        guiGraphics.blit(GuiPipeline.TEXTURED, GUI_TEXTURE, guiLeft, guiTop, 0, 0, TEXTURE_X, TEXTURE_Y, 256, 256);
 
         if (page == 0) {
-            drawFirstPage(guiGraphics, mouseX, mouseY);
+            drawFirstPage(guiGraphics);
         } else if (page > 0) {
             if (pageList.getPages() < page - 1) {
 
             } else {
-                pageList.drawPage(guiGraphics, page - 1, mouseX, mouseY);
+                pageList.drawPage(guiGraphics, page - 1);
             }
         }
     }
 
-    public void drawFirstPage(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
+    public void drawFirstPage(GuiGraphicsExtractor guiGraphics) {
         drawCentered(guiGraphics, font, Component.translatable("gui.obituary.title").withStyle(ChatFormatting.UNDERLINE), width / 2, guiTop + TITLE_OFFSET_TOP, FontColorUtils.getFontColor(TextColor.BLACK));
 
         int height = guiTop + CONTENT_OFFSET_TOP;
@@ -160,8 +160,10 @@ public class ObituaryScreen extends Screen {
 
         int playerLeft = guiLeft + (TEXTURE_X - PLAYER_X) / 2;
         int playerTop = guiTop + TEXTURE_Y - PLAYER_Y;
-        InventoryScreen.extractEntityInInventoryFollowsMouse(guiGraphics, playerLeft, playerTop, playerLeft + PLAYER_X, playerTop + PLAYER_Y, PLAYER_SCALE, 0.0625F, mouseX, mouseY, player);
+        EntityPortraitWidget.extractEntityInInventoryFollowsMouse(guiGraphics, playerLeft, playerTop, playerLeft + PLAYER_X, playerTop + PLAYER_Y, PLAYER_SCALE, 0.0625F, player);
 
+        int mouseX = guiGraphics.mouseX();
+        int mouseY = guiGraphics.mouseY();
         if (minecraft.options.advancedItemTooltips) {
             if (mouseX >= guiLeft + 7 && mouseX <= guiLeft + TEXTURE_X - 7 && mouseY >= guiTop + CONTENT_OFFSET_TOP && mouseY <= guiTop + CONTENT_OFFSET_TOP + font.lineHeight) {
                 guiGraphics.setTooltipForNextFrame(font, Collections.singletonList(Component.translatable("gui.obituary.copy_id").getVisualOrderText()), mouseX, mouseY);
@@ -181,7 +183,7 @@ public class ObituaryScreen extends Screen {
                                 .withHoverEvent(new HoverEvent.ShowText(Component.literal(death.getId().toString())))
                         );
                 minecraft.gui.hud.getChat().addClientSystemMessage(Component.translatable("message.gravestone.copied", deathID));
-                minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1F));
+                minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK));
                 minecraft.gui.setScreen(null);
             }
         }
