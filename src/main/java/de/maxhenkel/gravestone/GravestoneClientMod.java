@@ -5,13 +5,13 @@ import de.maxhenkel.gravestone.tileentity.render.GravestoneRenderer;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
-import net.neoforged.neoforge.client.registries.DeferredClientRegister;
+import net.neoforged.neoforge.client.registries.DependentDeferredRegister;
 
 @Mod(value = GravestoneMod.MODID, dist = Dist.CLIENT)
 public class GravestoneClientMod {
 
-    private static final DeferredClientRegister.BlockEntityRenderers BLOCK_ENTITY_RENDERER_REGISTER = new DeferredClientRegister.BlockEntityRenderers(GravestoneMod.MODID);
-    private static final DeferredClientRegister.EntityRenderers ENTITY_RENDERER_REGISTER = new DeferredClientRegister.EntityRenderers(GravestoneMod.MODID);
+    private static final DependentDeferredRegister.BlockEntityRenderers BLOCK_ENTITY_RENDERER_REGISTER = DependentDeferredRegister.createBlockEntityRenderers(GravestoneMod.MODID);
+    private static final DependentDeferredRegister.EntityRenderers ENTITY_RENDERER_REGISTER = DependentDeferredRegister.createEntityRenderers(GravestoneMod.MODID);
 
     public GravestoneClientMod(IEventBus eventBus) {
         BLOCK_ENTITY_RENDERER_REGISTER.register(eventBus);

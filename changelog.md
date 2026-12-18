@@ -1,2 +1,1 @@
-- Updated to 26.4
-- Made ghosts transparent again
+- Added support for 26.4.1
